@@ -8,10 +8,9 @@ export interface AppIconImage {
   tile?: boolean
 }
 
-/** Every game with a shared icon, in the order the sites list them (HexFleet, then Hangman ahead of CardTastic, since
- *  it's becoming AlphaTastic, then the other Tastic games alphabetically, then the apps listed beside them, How Big? and
- *  Swirlio, alphabetically) */
-export const GAME_SLUGS = ['hexfleet', 'hangman', 'cardtastic', 'dueltastic', 'pucktastic', 'howbig', 'swirlio'] as const
+/** Every game with a shared icon, in the order the sites list them (HexFleet, then the Tastic games alphabetically, then the
+ *  apps listed beside them, How Big? and Swirlio, alphabetically) */
+export const GAME_SLUGS = ['hexfleet', 'alphatastic', 'cardtastic', 'dueltastic', 'pucktastic', 'howbig', 'swirlio'] as const
 
 export type GameSlug = (typeof GAME_SLUGS)[number]
 
@@ -23,7 +22,7 @@ export type GameSlug = (typeof GAME_SLUGS)[number]
  *  `light-splash.png`) for the rest. */
 export const GAME_ICONS: Record<GameSlug, AppIconImage> = {
   hexfleet: { src: '/site-kit/games/hexfleet.png', tile: true },
-  hangman: { src: '/site-kit/games/hangman.png' },
+  alphatastic: { src: '/site-kit/games/alphatastic.png' },
   cardtastic: { src: '/site-kit/games/cardtastic.png', tile: true },
   dueltastic: { src: '/site-kit/games/dueltastic.png' },
   pucktastic: { src: '/site-kit/games/pucktastic.png' },

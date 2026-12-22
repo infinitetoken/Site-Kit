@@ -10,10 +10,10 @@ import { GAME_ICONS, GAME_SLUGS } from '../app/utils/games'
 
 describe('AppIcon', () => {
   it('draws the icon at its size, hidden from screen readers since the name is beside it', () => {
-    const wrapper = mount(AppIcon, { props: { icon: GAME_ICONS.hangman, size: 56 } })
+    const wrapper = mount(AppIcon, { props: { icon: GAME_ICONS.alphatastic, size: 56 } })
     expect(wrapper.attributes('style')).toContain('width: 56px')
     const img = wrapper.get('img')
-    expect(img.attributes()).toMatchObject({ src: GAME_ICONS.hangman.src, alt: '', width: '56', height: '56' })
+    expect(img.attributes()).toMatchObject({ src: GAME_ICONS.alphatastic.src, alt: '', width: '56', height: '56' })
     expect(img.classes()).not.toContain('app-icon__img--tile')
   })
 
