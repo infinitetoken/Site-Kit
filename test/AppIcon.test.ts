@@ -35,6 +35,13 @@ describe('AppIcon', () => {
     expect(dark?.classes()).toContain('app-icon__img--dark')
     expect(light?.classes()).toContain('app-icon__img--light')
   })
+
+  it('rounds both images of a tile that has a light one', () => {
+    const wrapper = mount(AppIcon, { props: { icon: GAME_ICONS.atlastastic, size: 48, colorMode: 'auto' } })
+    const imgs = wrapper.findAll('img')
+    expect(imgs.map((img) => img.attributes('src'))).toEqual([GAME_ICONS.atlastastic.src, GAME_ICONS.atlastastic.light])
+    for (const img of imgs) expect(img.classes()).toContain('app-icon__img--tile')
+  })
 })
 
 describe('GAME_ICONS', () => {
@@ -48,8 +55,9 @@ describe('GAME_ICONS', () => {
     }
   })
 
-  it('shows a tile only for the games whose app icon is the same in light and dark mode', () => {
-    expect(GAME_SLUGS.filter((slug) => GAME_ICONS[slug].tile)).toEqual(['hexfleet', 'cardtastic'])
+  // AtlasTastic's icon changes with the mode, but its splash is a globe, not the icon's art, so it's a tile with a light one
+  it('shows a tile only for the games whose app icon is the same in light and dark mode, and AtlasTastic', () => {
+    expect(GAME_SLUGS.filter((slug) => GAME_ICONS[slug].tile)).toEqual(['hexfleet', 'atlastastic', 'cardtastic'])
   })
 })
 
