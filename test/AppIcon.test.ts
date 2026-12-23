@@ -49,7 +49,7 @@ describe('GAME_ICONS', () => {
   })
 
   it('shows a tile only for the games whose app icon is the same in light and dark mode', () => {
-    expect(GAME_SLUGS.filter((slug) => GAME_ICONS[slug].tile)).toEqual(['hexfleet', 'atlastastic', 'cardtastic'])
+    expect(GAME_SLUGS.filter((slug) => GAME_ICONS[slug].tile)).toEqual(['hexfleet', 'atlastastic', 'cardtastic', 'howbig'])
   })
 })
 
